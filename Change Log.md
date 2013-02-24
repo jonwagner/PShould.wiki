@@ -8,6 +8,7 @@
 ## v1.0.1 ##
 
 * Updated nuget tags.
+* Fixed -ge and -le operators in Should.
 
 ## v1.0.0 ##
 
