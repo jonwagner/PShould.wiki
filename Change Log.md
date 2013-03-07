@@ -1,5 +1,9 @@
 # Change Log #
 
+## v1.0.3 ##
+
+* Now works in PowerShell 2.0. Testing thanks to Roberto Labarca.
+
 ## v1.0.2 ##
 
 * Fixed github issue #1
