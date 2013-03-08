@@ -22,6 +22,43 @@ Value is typically a constant, but can be many different things:
 
 Both `and` and `-test` are supported. See [[Chaining Assertions with And]] and [[Testing without Throwing with -Test]].
 
+# Array Tests #
+
+When you pass an array of items to a pipe in PowerShell, it unrolls the array and passes each element individually. This causes a single-element array to be equivalent to the element itself. This happens so much (and often unexpectedly) in PowerShell that Should Be honors the equivalence.
+
+	# identity as expected
+	1 | should be 1
+	
+	# element equal to single-element array
+	1 | should be @(,1)
+	@(,1) | should be 1
+	
+	# array equivalence is by count, then positional-equivalence
+	@() | should be @()
+	@(,1) | should be @(,1)
+	@(1,1) | should be @(1,1)
+	@(1,2) | should be @(1,2)
+	@(1,1) | should not be @(1,2)
+	
+	# array length mismatch
+	@() | should not be 1
+	@() | should not be @(,1)
+	@() | should not be @(1,1)
+	
+	1 | should not be @()
+	1 | should not be @(1,1)
+	
+	@(,1) | should not be @()
+	@(,1) | should not be @(1,1)
+	
+	@(1,1) | should not be @()
+	@(1,1) | should not be 1
+	@(1,1) | should not be @(,1)
+	
+	# differentiating 1 from @(,1)
+	1 -is [array] | should be false
+	@(,1) -is [array] | should be true
+
 # In/NotIn #
 
 when a list/array of items is passed to Should Be In/NotIn, it will check each individual item for membership in the target list. For example:
