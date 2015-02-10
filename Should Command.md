@@ -8,7 +8,9 @@ The comparisons are:
 
 * Be - the input is tested against the expected value, with some additional options See [[Should Be]] See Get-Help ShouldBe for details.
 * Equal - the input is tested against the expected value. Arrays are tested for element equality.
-* Contain - the input is a collection, and must contain the given value.
+* Contain - the input is a collection, and must contain the given value. If the operand is a collection, its presence is tested as a whole.
+* ContainAll - the input is a collection, and must contain all of the given values. The operand should be a collection.
+* ContainNone - the input is a collection, and must contain none of the given values. The operand should be a collection.
 * Match - the input is a string, and must contain the given pattern.
 * Count - the input is a collection, and must contain the given number of elements.
 * Throw - the input is a script block, which is executed and the exception is tested. See [[Testing Exceptions]].
